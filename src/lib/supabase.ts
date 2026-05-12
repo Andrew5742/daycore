@@ -9,10 +9,16 @@ export type SupabaseConfig = {
 
 export function getSavedConfig(): SupabaseConfig | null {
   const raw = localStorage.getItem(CONFIG_KEY);
+
   if (raw) {
     try {
       const parsed = JSON.parse(raw) as SupabaseConfig;
-      if (parsed.url && parsed.anonKey) return parsed;
+      if (parsed.url && parsed.anonKey) {
+        return {
+          url: parsed.url.trim(),
+          anonKey: parsed.anonKey.trim()
+        };
+      }
     } catch {
       return null;
     }
@@ -25,8 +31,8 @@ export function getSavedConfig(): SupabaseConfig | null {
 
   if (envUrl && envKey) {
     return {
-      url: envUrl,
-      anonKey: envKey
+      url: envUrl.trim(),
+      anonKey: envKey.trim()
     };
   }
 
