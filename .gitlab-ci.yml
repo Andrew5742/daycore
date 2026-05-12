@@ -1,5 +1,8 @@
 image: node:20
 
+stages:
+  - deploy
+
 pages:
   stage: deploy
   script:
@@ -11,4 +14,4 @@ pages:
     paths:
       - public
   rules:
-    - if: $CI_COMMIT_BRANCH == "main"
+    - if: '$CI_COMMIT_BRANCH == "main"'
